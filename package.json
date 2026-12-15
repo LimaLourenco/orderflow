@@ -1,0 +1,9 @@
+{
+    "name": "orderflow",
+    "private": true,
+    "version": "1.0.0",
+    "scripts": {
+      "dev:api": "pnpm --filter api start:dev",
+      "dev:web": "pnpm --filter web dev"
+    }
+  }
