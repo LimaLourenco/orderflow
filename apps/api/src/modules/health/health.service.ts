@@ -6,6 +6,7 @@ export class HealthService {
         return {
             status: 'ok',
             service: 'orderflow-api',
+            environment: 'development',
             timestamp: new Date().toISOString()
         };
     }
