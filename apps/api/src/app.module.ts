@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './modules/health/health.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -17,7 +20,13 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   //     serviceId: 'api',
   //   }),
   // ],
-  imports: [HealthModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    DatabaseModule,
+    HealthModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
